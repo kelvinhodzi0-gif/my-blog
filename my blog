@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: #222;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #444;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .post {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .post h2 {
+      margin-top: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: white;
+      margin-top: 30px;
+    }
+
+    /* Form styles */
+    .new-post-form {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .new-post-form input,
+    .new-post-form textarea,
+    .new-post-form button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .new-post-form button {
+      background: #222;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    .new-post-form button:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Simple Blog</h1>
+    <p>Welcome to my thoughts and stories</p>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="container">
+    <!-- New Post Form -->
+    <div class="new-post-form">
+      <h2>Create a New Post</h2>
+      <input type="text" id="title" placeholder="Post Title" required>
+      <input type="date" id="date" required>
+      <textarea id="content" rows="5" placeholder="Write your post here..." required></textarea>
+      <button onclick="addPost()">Add Post</button>
+    </div>
+
+    <!-- Blog posts will load here -->
+    <div id="posts-container"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 My Blog. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Load posts from localStorage or use defaults
+    let posts = JSON.parse(localStorage.getItem("blogPosts")) || [
+      {
+        title: "First Blog Post",
+        date: "2025-08-21",
+        content: "This is my very first blog post! I'm learning how to code and build my own website."
+      },
+      {
+        title: "Another Post",
+        date: "2025-08-20",
+        content: "Blogging is fun and I can't wait to share more content with the world!"
+      }
+    ];
+
+    const container = document.getElementById("posts-container");
+
+    // Save posts to localStorage
+    function savePosts() {
+      localStorage.setItem("blogPosts", JSON.stringify(posts));
+    }
+
+    // Render posts
+    function renderPosts() {
+      container.innerHTML = "";
+      posts.forEach(post => {
+        const postDiv = document.createElement("div");
+        postDiv.classList.add("post");
+        postDiv.innerHTML = `
+          <h2>${post.title}</h2>
+          <p><em>${new Date(post.date).toDateString()}</em></p>
+          <p>${post.content}</p>
+        `;
+        container.prepend(postDiv);
+      });
+    }
+
+    // Add a new post
+    function addPost() {
+      const title = document.getElementById("title").value;
+      const date = document.getElementById("date").value;
+      const content = document.getElementById("content").value;
+
+      if (title && date && content) {
+        posts.push({ title, date, content });
+        savePosts();   // Save to localStorage
+        renderPosts();
+        // Clear form
+        document.getElementById("title").value = "";
+        document.getElementById("date").value = "";
+        document.getElementById("content").value = "";
+      } else {
+        alert("Please fill in all fields!");
+      }
+    }
+
+    // Render posts on load
+    renderPosts();
+  </script>
+
+</body>
+</html>
